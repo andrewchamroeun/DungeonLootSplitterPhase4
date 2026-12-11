@@ -1,0 +1,301 @@
+* {
+    box-sizing: border-box;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+:root {
+    color-scheme: light;
+    --ink: #263238;
+    --muted: #59666d;
+    --panel: #fffdf8;
+    --page: #f1eee6;
+    --accent: #526b5d;
+    --accent-dark: #3d5548;
+    --border: #d5cbb8;
+    --danger: #a32121;
+}
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    line-height: 1.55;
+}
+
+.page-header {
+    padding: 1.5rem 1rem;
+    text-align: center;
+    color: #fffdf5;
+    background: #354f46;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    letter-spacing: 0.02em;
+}
+
+.page-header p {
+    margin: 0.4rem 0 0;
+    color: #e8e8d8;
+}
+
+main {
+    width: min(100% - 2rem, 1100px);
+    margin: 1.25rem auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.panel {
+    min-width: 0;
+    padding: 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(20 35 50 / 7%);
+}
+
+.panel h2 {
+    margin: 0 0 1rem;
+    color: #405b4c;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.4rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 700;
+}
+
+input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid #9ba69e;
+    border-radius: 6px;
+    color: var(--ink);
+    background: #ffffff;
+    font-size: 1rem;
+}
+
+input:focus,
+button:focus-visible {
+    outline: 3px solid #d9b66f;
+    outline-offset: 2px;
+}
+
+.field {
+    margin-bottom: 0.9rem;
+}
+
+.help-text {
+    margin: 0.45rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+button {
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    color: #ffffff;
+    background: var(--accent);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: var(--accent-dark);
+}
+
+button:disabled {
+    background: #9aa59e;
+    cursor: not-allowed;
+}
+
+.message {
+    min-height: 1.5em;
+    margin: 0.75rem 0 0;
+    font-weight: 700;
+}
+
+.message.error {
+    color: var(--danger);
+}
+
+.message.success {
+    color: #245b36;
+}
+
+.empty-state {
+    margin: 0.25rem 0;
+    color: var(--muted);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.loot-table {
+    display: grid;
+    grid-template-columns: minmax(5rem, 3fr) minmax(4rem, 1.2fr) minmax(3.5rem, 1fr) minmax(4.5rem, 1fr);
+    gap: 0.5rem;
+    align-items: center;
+    width: 100%;
+}
+
+.loot-header-row {
+    display: contents;
+}
+
+.loot-header {
+    min-width: 0;
+    padding: 0.35rem 0;
+    border-bottom: 2px solid var(--border);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+#loot-rows {
+    display: contents;
+}
+
+.loot-row {
+    display: contents;
+}
+
+.loot-cell {
+    min-width: 0;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid #e7e0d4;
+    overflow-wrap: anywhere;
+}
+
+.loot-cell button {
+    width: 100%;
+    min-height: 38px;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.9rem;
+}
+
+.total-line,
+.results {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+
+.total-line {
+    margin-bottom: 0;
+}
+
+.results p {
+    margin: 0.45rem 0;
+}
+
+.split-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.split-panel .results {
+    width: 100%;
+}
+
+.logic-figure {
+    margin: 1rem 0 0;
+}
+
+.logic-figure img {
+    display: block;
+    width: 100%;
+    max-width: 760px;
+    height: auto;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.logic-figure figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+footer {
+    padding: 0.75rem 1rem 1.5rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+@media (max-width: 420px) {
+    .panel {
+        padding: 1rem;
+    }
+
+    .loot-table {
+        grid-template-columns: minmax(4rem, 2fr) minmax(3.5rem, 1fr) minmax(2.8rem, 0.8fr) minmax(4rem, 1fr);
+        gap: 0.3rem;
+        font-size: 0.88rem;
+    }
+
+    .loot-cell button {
+        padding: 0.35rem 0.25rem;
+        font-size: 0.82rem;
+    }
+}
+
+@media (min-width: 768px) {
+    main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+    }
+
+    .reflection {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Reset All is intentionally distinct from the primary actions. */
+.reset-button {
+    margin-top: 0.65rem;
+    background: #8b3d36;
+}
+
+.reset-button:hover:not(:disabled) {
+    background: #6f2e29;
+}
+
+
+/* Server controls remain grouped and wrap on narrow screens. */
+.server-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.8rem;
+}
+
+.server-actions button {
+    flex: 1 1 10rem;
+}
+
+#load-server-button {
+    background: #405b78;
+}
+
+#load-server-button:hover:not(:disabled) {
+    background: #30465e;
+}
+
+#server-message {
+    overflow-wrap: anywhere;
+}

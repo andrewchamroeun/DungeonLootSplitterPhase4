@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add dungeon loot, save it in the browser, and split its value among party members.">
+    <meta name="author" content="Andrew Chamroeun">
+    <title>Dungeon Loot Splitter - Phase 4</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <header class="page-header">
+        <h1>Dungeon Loot Splitter</h1>
+        <p>Keep track of the treasure and share it fairly.</p>
+    </header>
+
+    <main>
+        <section class="panel" aria-labelledby="party-heading">
+            <h2 id="party-heading">Party Setup</h2>
+            <label for="party-size">Number of Party Members:</label>
+            <input type="number" id="party-size" min="1" step="1" required inputmode="numeric">
+            <p class="help-text">Enter a whole number of 1 or more. Loot can be added before setting the party size.</p>
+            <p id="party-message" class="message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="add-heading">
+            <h2 id="add-heading">Add Loot</h2>
+            <div class="field">
+                <label for="loot-name">Loot Name:</label>
+                <input type="text" id="loot-name" maxlength="60" required autocomplete="off">
+            </div>
+            <div class="field">
+                <label for="loot-value">Loot Value:</label>
+                <input type="number" id="loot-value" min="0" step="0.01" required inputmode="decimal">
+            </div>
+            <div class="field">
+                <label for="loot-quantity">Quantity:</label>
+                <input type="number" id="loot-quantity" min="1" step="1" required inputmode="numeric">
+            </div>
+            <button type="button" id="add-loot-button">Add Loot</button>
+            <p id="add-message" class="message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="list-heading">
+            <h2 id="list-heading">Loot List</h2>
+            <p id="no-loot-message" class="empty-state">No loot added</p>
+            <div id="loot-table" class="loot-table hidden" role="table" aria-label="Current loot">
+                <div class="loot-header-row" role="row">
+                    <div class="loot-header" role="columnheader">Name</div>
+                    <div class="loot-header" role="columnheader">Value</div>
+                    <div class="loot-header" role="columnheader">Quantity</div>
+                    <div class="loot-header" role="columnheader">Remove</div>
+                </div>
+                <div id="loot-rows" role="rowgroup"></div>
+            </div>
+            <p id="list-total-row" class="total-line hidden"><strong>Total Loot:</strong> <span id="list-total">$0.00</span></p>
+        </section>
+
+        <section class="panel split-panel" aria-labelledby="split-heading">
+            <h2 id="split-heading">Split Loot</h2>
+            <button type="button" id="split-loot-button" disabled>Split Loot</button>
+            <button type="button" id="reset-all-button" class="reset-button">Reset All</button>
+            <div class="server-actions" aria-label="Server synchronization">
+                <button type="button" id="sync-server-button">Sync to Server</button>
+                <button type="button" id="load-server-button">Load from Server</button>
+            </div>
+            <p id="server-message" class="message" role="status" aria-live="polite"></p>
+            <p id="split-message" class="message" role="status" aria-live="polite"></p>
+            <div id="results" class="results hidden" aria-live="polite">
+                <p><strong>Total Loot:</strong> <span id="split-total">$0.00</span></p>
+                <p><strong>Loot Per Party Member:</strong> <span id="per-member">$0.00</span></p>
+            </div>
+        </section>
+
+        <section class="panel reflection" aria-labelledby="logic-heading">
+            <h2 id="logic-heading">System Logic</h2>
+            <p>The loot array and partySize variable are the in-memory source of truth. When loot or a valid party size changes, the application updates memory, saves the complete state to localStorage, and then calls updateUI() to render the current state.</p>
+            <p>Sync to Server sends a copy of the current state to the server using a POST request. It does not change memory, localStorage, or the interface. Load from Server uses a GET request. The returned student ID, state structure, every loot item, and party size are checked before the application accepts the data.</p>
+            <p>After a server response passes every check, the application assigns the validated values to memory, updates the party-size input, saves the new state locally, and renders the interface. If the server reports that no saved data exists or returns invalid data, the current in-memory state is left unchanged.</p>
+            <figure class="logic-figure">
+                <img src="images/phase3-lifecycle-flow.png" alt="Phase 3 lifecycle diagram showing state mutation followed by local save and render. Phase 4 adds separate server synchronization and validated server loading.">
+                <figcaption>Phase 3 local-state lifecycle remains in place; Phase 4 adds server synchronization.</figcaption>
+            </figure>
+        </section>
+    </main>
+
+    <footer>
+        <p>Dungeon Loot Splitter · Phase 4</p>
+    </footer>
+</body>
+</html>
